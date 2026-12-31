@@ -1,3 +1,4 @@
+// Datele magazinului. Afișarea lor este în app.js.
 const categorii = [
   {
     id: 1,
@@ -7,7 +8,7 @@ const categorii = [
   {
     id: 2,
     denumire: "Cookies",
-    img: "cookies.png",
+    img: "cookies4.png",
   },
   {
     id: 3,
@@ -184,7 +185,7 @@ const products = [
   {
     id: 14,
     categoryId: 5,
-    descriere: "Urechiușe crocaпte din aluat foitaj cu decor de zahăr cristal",
+    descriere: "Urechiușe crocante din aluat foitaj cu decor de zahăr cristal",
     image: "Foitaj_urechiuse.png",
     image1: "urechiuse.png",
     name: "Urechiușe",
@@ -221,7 +222,7 @@ const products = [
     descriere:
       "Fursec din aluat fraged cu umplutură de vișină presurați cu zahăr pudră",
     image: "Fursec Mini-Frutis.png",
-    image1: "Fursec Mini-Frutis1.png",
+    image1: "Fursec_Mini-Frutis1.png",
     name: "Fursec Mini-Frutis",
     pret1: "32.00",
     kg1: "0.5kg",
@@ -279,7 +280,7 @@ const products = [
     descriere: "Fursec din aluat fraged, glazurați cu umplutură de vișină",
     image: "gl.png",
     image1: "gl.png",
-    name: "Fursec Frutta Glazurata",
+    name: "Fursec Frutta Glazurată",
     pret1: "40.50",
     kg1: "0.5kg",
     cantitate: 1,
@@ -325,7 +326,7 @@ const products = [
       "Fursec din aluat fraged cu gust de vanilie presurați cu zahăr pudră",
     image: "Ineluse_delicioase.png",
     image1: "Ineluse delicioase2.png",
-    name: "Inelușe Deliciose",
+    name: "Inelușe Delicioase",
     pret1: "31.00",
     kg1: "0.5kg",
     cantitate: 1,
@@ -336,7 +337,7 @@ const products = [
     descriere:
       "O brioșă din ou, lapte, unt topit, praf de cacao, care pot fi servite simple sau pot fi pudrate cu zahăr pudră, acoperite cu glazură de ciocolată, 15 Bucăți",
     image: "Muffin_cu_cioburi_de_ciocolată.png",
-    image1: "muf_cioc.png",
+    image1: "Muffin_cu_cioburi_de_ciocolată.png",
     name: "Muffin cu Cioburi de Ciocolată",
     pret1: "120.00",
     kg1: "buc.",
@@ -350,7 +351,7 @@ const products = [
     home: true,
     image: "dame_in_cocos.png",
     image1: "dame_in_cocos1.png",
-    name: "Dame în cocos",
+    name: "Dame în Cocos",
     pret1: "41.50",
     kg1: "0.5kg",
     cantitate: 1,
@@ -359,7 +360,7 @@ const products = [
     id: 29,
     categoryId: 3,
     descriere:
-      "O prăjitură din făină, zahăr, ouă, lapte, unt și vișine proaspete sau uscate. Acest tip de prajitură poate fi servit la micul dejun, la cafea sau ca gustare dulce, 15 Bucăți",
+      "O prăjitură din făină, zahăr, ouă, lapte, unt și vișine proaspete sau uscate. Acest tip de prăjitură poate fi servit la micul dejun, la cafea sau ca gustare dulce, 15 Bucăți",
     image: "Muffin_cu_visina.png",
     image1: "muf vis.png",
     name: "Muffin cu Vișină",
@@ -384,7 +385,7 @@ const products = [
     id: 31,
     categoryId: 2,
     descriere:
-      "Fursec din aluat fraged, după rețeta americană cu picături de ciocolata",
+      "Fursec din aluat fraged, după rețeta americană cu picături de ciocolată",
     image: "cookies3.png",
     image1: "cookies4.png",
     home: true,
@@ -394,130 +395,3 @@ const products = [
     cantitate: 1,
   },
 ];
-
-function initCategories() {
-  document.getElementById("categorii").innerHTML = categorii
-    .map(
-      (category) => `
-      
-    <a href="./products.html?categoryId=${category.id}">
-      <p>${category.denumire}</p>
-      <img src="image/${category.img}"> 
-    </a>
-  `
-    )
-    .join("");
-}
-
-function initProducts() {
-  const urlSearchParams = new URLSearchParams(window.location.search);
-  const params = Object.fromEntries(urlSearchParams.entries());
-
-  document.getElementById("produse").innerHTML = products
-
-    .filter((item) => item.categoryId === parseInt(params.categoryId))
-    .map(
-      (product) => `
-      
-    
-     <div>
-      <div>
-
-      <img src="image/${product.image}">
-      <a href="./product.html?id=${product.id}">${product.name}</a>
-      <p>Prețul: <span>${product.pret1} lei</span></p>
-      <button onClick="addItem(${product.id})" class="add-cart"><img src="image/plus.png"></button>
-    </div>
-    </div>
-  `
-    )
-    .join("");
-}
-
-let countProduct = 1;
-
-function initProduct() {
-  const urlSearchParams = new URLSearchParams(window.location.search);
-  const params = Object.fromEntries(urlSearchParams.entries());
-
-  const product = products.find((item) => item.id === parseInt(params.id));
-
-  document.getElementById("dateProdus").innerHTML = `
-  <div class="produs">
-    <img class="ph" src="./image/${product.image1}"/>
-    <div class="right">
-      <div class="text">
-        <p>${product.name}</p>
-      </div>
-        <div class="descriere">
-      <p>${product.descriere}</p>
-    </div>
-      <div class="pretul">
-        <span id="pret" class="pret">${product.pret1} Lei</span>
-        <span class="kg" id="kg">/${product.kg1}</span> 
-      </div>
-        <div class="block_count">
-          <div onClick={removeCount()} class="input_minus" id="minus">-</div>
-          <div class="number" id="num">${countProduct}</div>
-          <div onClick={addCount()} class="input_plus" id="plus">+</div>
-        </div>  
-
-        <button onClick="addItem(${product.id})" class="add-cart">
-          <img class="bt" src="./image/cart.png" alt="Adaugă la coș">
-          <p class="bt_p" >Adaugă în coș</p>
-        </button>
- 
-    </div>
-    </div>
-  `;
-}
-
-function addCount() {
-  countProduct++;
-  initProduct();
-}
-
-function removeCount() {
-  if (countProduct > 1) {
-    countProduct--;
-    initProduct();
-  }
-}
-
-function initHomeProducts() {
-  document.getElementById("homeProducts").innerHTML = products
-    .filter((item) => item.home)
-    .map(
-      (product) => `
-  <div >
-    <img src="image/${product.image}">
-    <a href="./product.html?id=${product.id}">${product.name}</a>
-    <p>Prețul: <span>${product.pret1} lei</span></p>
-    <button onClick="addItem(${product.id})" class="add-cart"><img src="image/plus.png"></button>
-  </div>
-  `
-    )
-    .join("");
-}
-
-function getCurrent() {
-  return localStorage.getItem("items")
-    ? JSON.parse(localStorage.getItem("items"))
-    : [];
-}
-
-function addItem(id) {
-  const current = getCurrent();
-  const newItemList = current.some((item) => item.id === id)
-    ? current.map((item) =>
-        item.id === id ? { ...item, count: item.count + countProduct } : item
-      )
-    : [{ id, count: countProduct }, ...current];
-
-  localStorage.setItem("items", JSON.stringify(newItemList));
-  window.location.href = "./cart.html";
-}
-
-function sendFeedback(){
-  window.location.href = "./feedback.html";
-}

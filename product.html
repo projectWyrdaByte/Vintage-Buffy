@@ -1,90 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Biscuiți delicioși pentru toate gusturile! Gama noastră variată de biscuiți proaspeți, crocanți și savuroși este pregătită să te surprindă. Comandă acum și bucură-te de cea mai bună experiență de cumpărare de biscuiți online!">
-    <meta name="keywords"
-        content="biscuiti, biscuiti online, biscuiti de casa, biscuiti cu ciocolata, biscuiti cu fructe, biscuiti dietetici, biscuiti bio, biscuiti vegani, cumpara biscuiti, magazin online biscuiti, promotii biscuiti, oferte biscuiti, preturi biscuiti, livrare biscuiti, gustari, deserturi.">
-    <title>Vintage</title>
-    <link rel="stylesheet" href="./css/header.css">
-    <link rel="stylesheet" href="./css/footer.css">
-    <link rel="stylesheet" href="./css/product.css">
-    <script src="./js/products.js"></script>
-    <script src="./js/header.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produs | Vintage</title>
+  <meta name="description" content="Detalii, preț și gramaj pentru produsele Vintage.">
+  <meta name="theme-color" content="#0b6b85">
+  <meta property="og:title" content="Produs | Vintage">
+  <meta property="og:description" content="Detalii, preț și gramaj pentru produsele Vintage.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_MD">
+  <link rel="icon" href="image/logo.png">
+  <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/products.js" defer></script>
+  <script src="js/app.js" defer></script>
 </head>
 
-<body>
-    <div class="header" id="header">
-        <div>
-            <a href="index.html"><img src="./image/logo.png" onmouseover="this.src='./image/logo2.png'"
-                    onmouseout="this.src='./image/logo.png';" alt="logo"></a>
-        </div>
+<body data-page="product">
+  <a class="skip" href="#main">Sari la conținut</a>
 
-        <div id="fullmenu">
-
-            <div>
-                <a href="index.html">Acasă</a>
-                <a href="aboutus.html">Despre Noi</a>
-                <a href="categories.html">Produse</a>
-                <a href="contacts.html">Contacte</a>
-            </div>
-            <div>
-                <a href="cart.html"><img src="./image/cart.png" alt="cart icon"></a>
-            </div>
-        </div>
-
-        <div onclick="openMenu()" class="burger" id="burger">
-            <div class="line"></div>
-            <div class="line"></div>
-            <div class="line"></div>
-        </div>
-        <div onclick="closeMenu()" class="close-btn" id="close-btn">&#x2715;</div>
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="index.html"><img src="image/logo-header.png" width="390" height="350" alt="Vintage, pagina principală"></a>
+      <nav class="nav" id="nav" aria-label="Meniu principal">
+        <ul>
+          <li><a href="index.html">Acasă</a></li>
+          <li><a href="categories.html" aria-current="page">Produse</a></li>
+          <li><a href="aboutus.html">Despre noi</a></li>
+          <li><a href="contacts.html">Contacte</a></li>
+        </ul>
+      </nav>
+      <a class="cart-link" href="cart.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Coș <span class="cart-count">0</span></a>
+      <button class="menu-btn" type="button" aria-label="Meniu" aria-expanded="false" aria-controls="nav"><svg class="icon i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="icon i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
+  </header>
 
+  <main id="main" tabindex="-1">
+    <div class="wrap" id="product"></div>
+    <section class="wrap pad-end" id="related-section" hidden>
+      <div class="section-head"><h2>Din aceeași cutie</h2></div>
+      <ul class="grid grid--4" id="related"></ul>
+    </section>
+  </main>
 
-    <div id="dateProdus" class="continut">
-
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-name">Vintage</p>
+        <p class="tagline">Gust rafinat pentru adevărații cunoscători.</p>
+      </div>
+      <nav aria-labelledby="f-pages">
+        <h2 id="f-pages">Pagini</h2>
+        <ul>
+          <li><a href="index.html">Acasă</a></li>
+          <li><a href="categories.html">Produse</a></li>
+          <li><a href="aboutus.html">Despre noi</a></li>
+          <li><a href="contacts.html">Contacte</a></li>
+        </ul>
+      </nav>
+      <address>
+        <h2>Contactează-ne</h2>
+        <ul>
+          <li><a href="tel:+37369833822">+373 69 833 822</a></li>
+          <li><a href="tel:+37360438138">+373 60 438 138</a></li>
+          <li><a href="mailto:sales.buffy@gmail.com">sales.buffy@gmail.com</a></li>
+          <li>Ialoveni, s. Suruceni, str. M. Eminescu&nbsp;54</li>
+        </ul>
+      </address>
+      <div>
+        <h2>Social</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/buffy.cookies/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8.500z"/></svg>Facebook</a></li>
+          <li><a href="https://www.instagram.com/buffycookies/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.01"/></svg>Instagram</a></li>
+        </ul>
+      </div>
     </div>
+  </footer>
 
-    <footer>
-        <div class="r1">
-            <div class="title">PAGINI</div>
-            <div><a href="index.html">Acasă</a></div>
-            <div><a href="categories.html">Produse</a></div>
-            <div><a href="contacts.html">Contacte</a></div>
-            <div><a href="aboutus.html">Despre Noi</a></div>
-        </div>
-        <div class="r2">
-            <div class="title">CONTACTEAZĂ-NE</div>
-            <div>
-                <a href="tel:+37369833822" target="_blank">+37369833822</a>
-            </div>
-            <div> <a href="tel:+37360438138" target="_blank">+37360438138</a></div>
-            <div>
-                <a href="https://mail.google.com/mail/u/0/#inbox?compose=DmwnWsTKzjHXPfWsfNsQwHJkFnXSbMvwcZqpQcCDzGdRkpkwcccqTbshHFLcXXMTNTQDKDZcHGvq"
-                    target="_blank">sales.buffy@gmail.com</a>
-            </div>
-            <div>Ialoveni, s. Suruceni, str. M. Eminescu 54</div>
-        </div>
-        <div class="r3">
-            <div class="title">SOCIAL</div>
-            <div class="images">
-                <a href="https://www.facebook.com/buffy.cookies/" target="_blank"><img src="./image/facebook.png"
-                        alt="facebook logo"></a>
-                <a href="https://www.instagram.com/buffycookies/" target="_blank"><img src="./image/insta.png"
-                        alt="instagram logo"></a>
-            </div>
-    </footer>
-
-
-    <script type="text/javascript">
-        initProduct();
-    </script>
+  <div class="toast" role="status"></div>
 </body>
-
 
 </html>
